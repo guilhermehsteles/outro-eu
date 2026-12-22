@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Outro eu</title>
+<meta name="description" content="Hábitos, diário e evolução pessoal. Seus dados ficam só no seu aparelho.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header><div class="brand"><i></i>Outro eu</div><span class="sync" id="sync" hidden></span><a class="hico" href="#habitos" aria-label="Gerenciar hábitos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></a></header>
+
+<section id="v-hoje">
+  <h1 id="dayTitle">Hoje</h1>
+  <div id="whyBox"></div>
+  <div id="focusBox"></div>
+  <div id="bannerBox"></div>
+  <div id="intentBox"></div>
+  <div class="hero">
+    <div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--line)"/><circle id="ringArc" cx="60" cy="60" r="52" fill="none" stroke="var(--acc)" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" style="transition:stroke-dashoffset .5s"/></svg><b id="ringTxt">0/0</b></div>
+    <div><p>Sequência de dias completos</p><div class="big" id="streakBig">0 <span>dias</span></div><p id="heroMsg" style="margin-top:6px"></p></div>
+  </div>
+  <div class="week" id="week"></div>
+  <h2 id="listTitle">Construir</h2>
+  <div class="list" id="todayList"></div>
+  <div id="avoidWrap" hidden><h2>Evitar <small>✓ evitei · ✕ caí</small></h2><div class="list" id="avoidList"></div></div>
+</section>
+
+<section id="v-diario" hidden>
+  <div class="jhead"><h1>Diário</h1><span id="jSaved"></span><a class="hico" href="#cartas" aria-label="Cartas para o futuro eu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><b id="lBadge" hidden></b></a></div>
+  <div class="strip" id="jStrip"></div>
+  <p class="jdate" id="jLabel"></p>
+  <div class="rate" id="jRate"></div>
+  <div class="prompts" id="jPrompts"></div>
+  <textarea id="jText" placeholder="Como foi o seu dia?"></textarea>
+  <div class="jsec"><span class="lbl">3 coisas boas</span>
+  <div class="grat"><label><span>1</span><input type="text" id="g0" data-g="0" maxlength="140" placeholder="Algo pelo qual você é grato" enterkeyhint="next"></label><label><span>2</span><input type="text" id="g1" data-g="1" maxlength="140" placeholder="Uma pessoa, um momento, uma conquista" enterkeyhint="next"></label><label><span>3</span><input type="text" id="g2" data-g="2" maxlength="140" placeholder="Até as pequenas coisas contam" enterkeyhint="done"></label></div></div>
+  <div class="jsec"><span class="lbl">Fotos <small id="jPhCount"></small></span>
+  <div class="prow" id="jPhotos"></div>
+  <input type="file" id="jFile" accept="image/*" multiple hidden>
+  <p class="upl" id="jUpl"></p></div>
+  <div class="jsec"><span class="lbl">Hábitos do dia <small>toque para marcar</small></span>
+  <div class="jh" id="jHab"></div></div>
+  <h2>Entradas anteriores</h2>
+  <div class="filters" id="jFilt"></div>
+  <div id="jList"></div>
+</section>
+
+<section id="v-cartas" hidden>
+  <a class="back" href="#diario">‹ Diário</a>
+  <h1>Cartas para o futuro eu</h1>
+  <p class="intro">Escreva para quem você vai ser daqui a alguns meses. A carta fica selada até a data escolhida: nem você consegue ler antes.</p>
+  <div id="letters"></div>
+</section>
+
+<section id="v-semana" hidden>
+  <a class="back" href="#evolucao">‹ Evolução</a>
+  <h1>Revisão semanal</h1>
+  <div class="wnav"><button id="wPrev" aria-label="Semana anterior">‹</button><b id="wLabel"></b><button id="wNext" aria-label="Próxima semana">›</button></div>
+  <div class="wtop"><div class="pct" id="wPct">0%</div><div><p>dos hábitos concluídos</p><span class="delta eq" id="wDelta"></span></div></div>
+  <div class="wstats" id="wStats"></div>
+  <h2>Dia a dia</h2>
+  <div id="wHabits"></div>
+  <h2>Destaques</h2>
+  <div class="hl" id="wHl"></div>
+  <h2>Sua reflexão</h2>
+  <div class="rv">
+    <label class="lbl" for="rvGood" style="margin-top:0">O que foi bem?</label>
+    <textarea id="rvGood" data-f="good" placeholder="Algo que você fez e quer repetir."></textarea>
+    <label class="lbl" for="rvImp">O que posso melhorar?</label>
+    <textarea id="rvImp" data-f="improve" placeholder="Onde você travou e por quê."></textarea>
+    <label class="lbl" for="rvFocus">Foco da próxima semana</label>
+    <textarea id="rvFocus" data-f="focus" placeholder="Uma coisa só. Ela aparece na tela Hoje."></textarea>
+  </div>
+</section>
+
+<section id="v-evolucao" hidden>
+  <h1>Sua evolução</h1>
+  <div class="stats" id="stats"></div>
+  <a class="jcard" href="#semana" id="wCard"></a>
+  <h2>Autoconhecimento <small>o que seus dados dizem</small></h2>
+  <div class="ins" id="ins"></div>
+  <h2>Conquistas <small id="achCount"></small></h2>
+  <div id="achNext"></div>
+  <div class="ach" id="ach"></div>
+  <h2>Últimas 20 semanas</h2>
+  <div class="card"><div class="heat" id="heat"></div>
+    <div class="hlg"><span><i style="background:color-mix(in srgb,var(--warn) 55%,var(--line))"></i> Não concluído</span><span>Menos <i></i><i style="background:var(--acc2)"></i><i style="background:var(--acc3)"></i><i style="background:var(--acc)"></i> Mais</span></div></div>
+  <h2>Constância nos últimos 30 dias</h2>
+  <div class="card bars" id="rates"></div>
+  <h2>Como foram seus dias <small>últimos 30 dias</small></h2>
+  <div id="moodBox"></div>
+</section>
+
+<section id="v-habitos" hidden>
+  <a class="back" href="#hoje">‹ Hoje</a>
+  <h1>Seus hábitos</h1>
+  <div class="list" id="habList"></div>
+  <h2 id="formTitle">Novo hábito</h2>
+  <form class="panel" id="hform">
+    <span class="lbl" style="margin-top:0">Tipo</span>
+    <div class="seg" id="fKind"><button type="button" data-kind="build" aria-pressed="true">Construir</button><button type="button" data-kind="avoid" aria-pressed="false">Evitar</button></div>
+    <p class="hint" id="fHint"></p>
+    <label class="lbl" for="fName">Nome</label>
+    <input type="text" id="fName" maxlength="60" placeholder="Ex.: Meditação" required>
+    <div id="fMinWrap"><label class="lbl" for="fMin">Meta diária (minutos)</label>
+    <input type="number" id="fMin" min="1" max="600" inputmode="numeric" value="10"></div>
+    <span class="lbl">Cor</span>
+    <div class="chips" id="fColor"></div>
+    <span class="lbl">Dias da semana</span>
+    <div class="chips" id="fDays"></div>
+    <div class="row" style="margin-top:22px"><button class="btn" type="submit" id="fSubmit">Adicionar hábito</button><button class="btn ghost" type="button" id="fCancel" hidden>Cancelar</button></div>
+  </form>
+  <h2>Seus dados <small id="bkLast"></small></h2>
+  <p class="hint" style="margin-top:0">Tudo fica só neste aparelho. Guarde um backup fora dele (no Google Drive, por exemplo) para não perder seu histórico.</p>
+  <div class="row" style="margin-top:14px"><button class="btn" id="bkShare">Fazer backup</button><button class="btn ghost" id="bkDown">Baixar arquivo</button><button class="btn ghost" id="bkPick">Restaurar</button></div>
+  <div id="bkConfirm"></div>
+  <input type="file" id="bkFile" hidden>
+</section>
+</main>
+
+<nav><div>
+  <a href="#hoje" data-v="hoje"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="m8 12 3 3 5-6"/></svg>Hoje</a>
+  <a href="#diario" data-v="diario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4a2 2 0 0 1 2-2h11v18H7a2 2 0 0 0-2 2z"/><path d="M5 22V4M9 7h6M9 11h5"/></svg>Diário</a>
+  <a href="#evolucao" data-v="evolucao"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Evolução</a>
+</div></nav>
+<div class="toast" id="toast" role="status"></div>
+<div class="lb" id="lb" hidden><div class="top"><button id="lbClose" aria-label="Fechar">✕</button></div><img id="lbImg" alt="Foto do diário"><div class="bot" id="lbBot"></div></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
